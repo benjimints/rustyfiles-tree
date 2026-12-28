@@ -269,8 +269,7 @@ index 3a85035..d91a9cc 100644
 +        }
 +        // (a cloud account's folder and a server's address are no folders the tree can list)
 +        let pins: Vec<PathBuf> =
-+            self.places.read(cx).pinned.iter().map(|f| f.path.clone()).filter(|p| !rf_core::hyperdrive::is_cloud(p) && network_pin::in_pin(p).is_none()).collect();
-+        let want: HashMap<String, PathBuf> = pins.into_iter().map(|p| (norm(&p), p)).collect();
++            self.places.read(cx).pinned.iter().map(|f| f.path.clone()).filter(|p| !rf_core::hyperdrive::is_cloud(p) && !p.starts_with("smb:")).collect();
 +        self.side_tree.pins.retain(|k, _| want.contains_key(k));
 +        let in_dialog = self.picker.is_some();
 +        for (view, _) in self.side_tree.pins.values() {
