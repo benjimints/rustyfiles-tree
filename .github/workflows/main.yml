@@ -6,6 +6,8 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      - name: Keep line endings as they are
+        run: git config --global core.autocrlf false
       - name: My change
         uses: actions/checkout@v4
         with:
@@ -43,4 +45,3 @@ jobs:
           name: rustyfiles-pinned-folders
           path: out
           if-no-files-found: error
- 
