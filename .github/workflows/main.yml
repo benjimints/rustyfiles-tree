@@ -8,19 +8,12 @@ jobs:
     steps:
       - name: Keep line endings as they are
         run: git config --global core.autocrlf false
-      - name: My change
+      - name: RustyFiles source with the change
         uses: actions/checkout@v4
         with:
-          path: mine
-      - name: RustyFiles source
-        uses: actions/checkout@v4
-        with:
-          repository: gelenmedya/rustyfiles
-          ref: 44cfca8ea15083b79479b060b091961d787ff24c
+          repository: benjimints/rustyfiles
+          ref: pinned-folders-open-in-place
           path: src
-      - name: Add the change
-        working-directory: src
-        run: git apply --whitespace=nowarn ../mine/pinned-folders.patch
       - name: Build
         working-directory: src
         run: |
@@ -45,3 +38,16 @@ jobs:
           name: rustyfiles-pinned-folders
           path: out
           if-no-files-found: error
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Keep line endings as they are
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          repository: benjimints/rustyfiles
+          ref: pinned-folders-open-in-place
+      - name: The project's own tests
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable test --workspace --no-fail-fast
